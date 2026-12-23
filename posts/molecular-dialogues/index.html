@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plato's Allegory of the Cave for Molecular Evolution and Protein Design | Nikša Praljak</title>
+  <meta name="description" content="Adapted from Chapter 1 of Molecular Dialogues: Guiding Protein Design Through Natural Language Prompts (PhD dissertation, University of Chicago, 2026).">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tufte-css/1.8.0/tufte.min.css">
+  <link rel="stylesheet" href="/assets/css/tufted.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/publications/">Publications &amp; Code</a>
+      <a href="/posts/" aria-current="page">Posts</a>
+      <a href="/balkan-diaspora/">Balkan Diaspora</a>
+    </nav>
+  </header>
+
+  <article>
+    <section>
+      <aside class="molecule-bg molecule-bg--right" data-protein-stage aria-busy="true">
+        <div class="protein-turntable" data-sprite-src="/assets/img/1ecm_turntable.webp" style="background-image: url('/assets/img/1ecm_turntable.webp');" role="img" aria-label="Interactive PyMOL structure of E. coli chorismate mutase homodimer with transition-state analog (PDB 1ECM); drag or scroll to rotate"></div>
+      </aside>
+      <script src="/assets/js/protein-ribbon.js?v=2" defer></script>
+
+      <h2>Plato's Allegory of the Cave for Molecular Evolution and Protein Design</h2>
+      <p class="subtitle">
+        Adapted from Chapter 1 of my PhD dissertation,
+        <a href="https://knowledge.uchicago.edu/records/yx5vy-1e203"><em>Molecular Dialogues: Guiding Protein Design Through Natural Language Prompts</em></a>
+        (University of Chicago, March 2026 &middot;
+        <a href="https://knowledge.uchicago.edu/records/yx5vy-1e203/files/V20260119_Praljak_PhD_Thesis.pdf?download=1">PDF</a>).
+      </p>
+
+      <p>
+        Proteins are the molecular workhorses of biology, executing functions from catalysis to signal transduction.
+        Designing proteins with specified functions would transform medicine, biotechnology, and materials science. Yet
+        despite decades of progress, <em>de novo</em> protein design remains extraordinarily hard. A typical
+        100-residue protein can adopt 20<sup>100</sup> &approx; 10<sup>130</sup> possible sequences, vastly exceeding
+        the number of atoms in the observable universe, and the mapping from sequence to function is nonlinear and
+        still only partially understood.
+      </p>
+
+      <p>
+        Traditional protein engineering falls into two complementary paradigms. <em>Rational design</em> uses
+        physics-based models such as Rosetta, FoldX, and molecular dynamics to guide synthesis from atomic structures
+        and forces. These methods excel at generating stable folds, yet frequently struggle to optimize functional
+        attributes like binding affinity, catalytic turnover, or specificity. <em>Directed evolution</em> harnesses
+        Darwinian selection through iterative mutation and screening. It is remarkably effective at optimizing
+        activity, but explores sequence space locally and typically improves one property at a time.
+      </p>
+
+      <p>
+        <span class="marginnote">
+          Accurately predicting structure does not guarantee predicting function: high-confidence AlphaFold2
+          predictions often fail to correlate with experimental functional fitness in high-throughput assays.
+        </span>
+        Deep learning has reshaped both structure prediction and generative modeling, from AlphaFold2 to
+        structure-based diffusion models and protein language models like ESM and ProGen. Yet a critical gap persists:
+        <em>current methods lack an intuitive interface for specifying functional intent.</em>
+      </p>
+
+      <h3>Evolution and the Library of Babel</h3>
+
+      <p>
+        Proteins are linear polymers of amino acids whose biological functions arise from three-dimensional structures
+        encoded by their sequences. Anfinsen's experiments showed that a protein's native structure is thermodynamically
+        determined by its amino acid sequence alone. If we can specify a sequence, we should in principle be able to
+        predict its structure and engineer its function.
+      </p>
+
+      <p>
+        In practice, sequence space is a biological "Library of Babel" where exhaustive search is impossible. Evolution
+        solved this problem not by exhaustive search, but through tinkering: incremental modification of existing
+        sequences under selective pressure. John Maynard Smith pictured evolution as navigating "protein space" along
+        accessible paths where each mutational step preserves enough function to remain viable.
+      </p>
+
+      <p>
+        <span class="marginnote">
+          Pioneering work by Rama Ranganathan and colleagues showed that correlated mutations across protein families
+          reveal <em>protein sectors</em>: physically coupled networks of residues that form the energetic basis of
+          function.
+        </span>
+        This evolutionary constraint leaves statistical signatures across homologous families. Coevolutionary analyses
+        such as Statistical Coupling Analysis (SCA) and Direct Coupling Analysis (DCA) showed that sequence statistics
+        alone encode both three-dimensional contacts and functional interactions. At the same time, evolution is bound
+        by history. Distant regions of sequence space that may harbor superior designs remain unreachable if no viable
+        mutational path connects them to existing proteins, and evolution optimizes for organismal fitness rather than
+        human-specified goals like thermostability or new substrate specificities.
+      </p>
+
+      <h3>From Physical Forces to Generative Models</h3>
+
+      <p>
+        The history of computational protein modeling reflects a shift from explicit physical modeling to implicit
+        learning of sequence-function relationships from data:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Physics-based design</strong> (Rosetta, Top7): validated that biophysical energy functions can
+          design stable novel folds from scratch, while struggling with conformational sampling and functional
+          optimization.
+        </li>
+        <li>
+          <strong>Coevolutionary models</strong> (SCA, bmDCA): learned pairwise conservation and covariation from
+          multiple sequence alignments to sample functional homologs, though limited to single protein families with
+          thousands of natural sequences.
+        </li>
+        <li>
+          <strong>Protein language models</strong> (ESM, ProtBERT, ProGen): learned universal representations across
+          hundreds of millions of sequences without alignments, generating functional enzymes conditioned on fixed
+          categorical control tags.
+        </li>
+        <li>
+          <strong>Structural diffusion models</strong> (RFdiffusion, Chroma): adapted iterative denoising to protein
+          backbones, generalizing across fold classes and satisfying global structural constraints with high
+          experimental success rates.
+        </li>
+      </ul>
+
+      <p>
+        Yet every one of these paradigms shares a single-modality limitation. Physics-based methods encode structure
+        and energy, not functional intent. Coevolutionary models capture sequence statistics, not the biological
+        descriptions that motivated natural selection. Sequence and structure models learn from amino acids or
+        coordinates, not from the vast corpus of biomedical literature describing what proteins actually <em>do</em>.
+      </p>
+
+      <h3>Natural Language as a Molecular Interface</h3>
+
+      <p>
+        Natural language offers four advantages as an interface for molecular design:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Democratization</strong>: language matches how biologists already describe function, binding
+          partners, catalytic mechanisms, and cellular context, without requiring translation into energy functions or
+          fixed control tags.
+        </li>
+        <li>
+          <strong>Flexibility</strong>: descriptions span from atomic interactions to organismal phenotypes and support
+          negative constraints ("binds substrate X but not inhibitor Y") without retraining.
+        </li>
+        <li>
+          <strong>Compositionality</strong>: language combines simpler concepts into zero-shot multi-property
+          specifications ("thermostable ATP-binding mitochondrial protein") never paired together in training data.
+        </li>
+        <li>
+          <strong>Multi-modal feedback</strong>: text provides a unified medium for integrating experimental assay
+          readouts, computational predictions, and prior biological knowledge across an iterative design-test-learn
+          loop.
+        </li>
+      </ul>
+
+      <p>
+        Just as CLIP aligned images and captions to unlock text-to-image generation, decades of biomedical literature,
+        curated databases like UniProt and Pfam, and structured ontologies link protein sequences to rich functional
+        descriptions. By learning joint embeddings between protein sequences and biomedical text (the BioM3 framework
+        developed in later chapters), and by pairing generative design with experimental preference alignment
+        (StableESM), natural language becomes a practical, experimentally validated modality for designing working
+        proteins in living systems.
+      </p>
+
+      <h3>Sequences Are Shadows; Language Reveals the Causes</h3>
+
+      <blockquote>
+        <p>
+          "The prisoners mistake appearance for reality. They think the things they see on the wall are real; they
+          know nothing of the real causes of the shadows."
+        </p>
+        <footer>&mdash; Plato, <em>Allegory of the Cave</em></footer>
+      </blockquote>
+
+      <p>
+        In Plato's allegory of the cave, prisoners see only shadows cast on a wall, mistaking those projections for
+        reality itself. DNA and protein sequences can be understood as such shadows: observable manifestations
+        projected from deeper principles of biological function that remain hidden from direct view. Evolution has
+        explored these shadows over billions of years, discovering functional sequences without necessarily revealing
+        the underlying rules that make them work.
+      </p>
+
+      <p>
+        Our attempts as scientists to describe proteins in natural language, covering their mechanisms, binding
+        partners, and cellular roles, represent a systematic effort to uncover the real causes of those shadows: the
+        functional constraints, physical principles, and biological contexts that shape which sequences work and why.
+        By learning joint representations between sequences and textual descriptions, and by learning from pairwise
+        experimental preferences about which mutations stabilize or destabilize proteins, deep learning models can
+        begin to move beyond the shadows themselves to glimpse the forms that cast them.
+      </p>
+
+      <figure>
+        <img src="/assets/img/plato-protein-cave.jpg"
+             alt="Renaissance chiaroscuro painting of Plato's cave allegory with chained prisoners watching shadows of protein ribbon structures cast on the cave wall by firelight">
+        <figcaption>
+          <strong>Figure 1.1.</strong> A protein version of Plato's allegory of the cave, generated with Gemini 2.5
+          Flash from the prompt: <em>"Plato's cave allegory with chained prisoners watching shadows of protein
+          structures (alpha helices, beta sheets, ribbon diagrams) cast on the cave wall by firelight, dramatic
+          lighting, dark atmospheric cave painting style, Renaissance chiaroscuro."</em> Sequences are shadows;
+          language reveals the causes.
+        </figcaption>
+      </figure>
+
+      <footer class="site-footer">
+        <p><a href="/posts/">&larr; All posts</a></p>
+        <p>
+          <a href="https://knowledge.uchicago.edu/records/yx5vy-1e203">Full dissertation &nearr;</a>
+          &middot;
+          <a href="https://knowledge.uchicago.edu/records/yx5vy-1e203/files/V20260119_Praljak_PhD_Thesis.pdf?download=1">PDF &nearr;</a>
+        </p>
+      </footer>
+    </section>
+  </article>
+</body>
+</html>

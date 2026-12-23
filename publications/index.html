@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications &amp; Code | Nikša Praljak</title>
+  <meta name="description" content="Selected publications and open-source code by Nikša Praljak.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tufte-css/1.8.0/tufte.min.css">
+  <link rel="stylesheet" href="/assets/css/tufted.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/publications/" aria-current="page">Publications &amp; Code</a>
+      <a href="/posts/">Posts</a>
+      <a href="/balkan-diaspora/">Balkan Diaspora</a>
+    </nav>
+  </header>
+
+  <article>
+    <section>
+      <aside class="molecule-bg molecule-bg--right" data-protein-stage aria-busy="true">
+        <div class="protein-turntable" data-sprite-src="/assets/img/1fqg_turntable.webp" style="background-image: url('/assets/img/1fqg_turntable.webp');" role="img" aria-label="Interactive PyMOL structure of TEM-1 beta-lactamase with penicillin G (PDB 1FQG); drag or scroll to rotate"></div>
+      </aside>
+      <script src="/assets/js/protein-ribbon.js?v=2" defer></script>
+
+      <h2>Publications &amp; Code</h2>
+      <p class="page-intro">
+        <span class="marginnote marginnote--top">
+          The enzyme rotating on the right is TEM-1 beta-lactamase with penicillin G bound in its active site
+          (PDB <code>1FQG</code>), one of the first enzyme systems I experimentally worked on in the wet lab and
+          designed during my PhD.
+        </span>
+        <a href="#dissertation">PhD dissertation</a>, <a href="#papers">papers</a>, <a href="#patents">patents</a>, and
+        <a href="#code">open-source code</a>. For full citations and additional repositories, see
+        <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=k9Bb0MYAAAAJ">Google Scholar</a>
+        and <a href="https://github.com/PraljakReps">GitHub</a>.
+      </p>
+
+      <section id="dissertation" class="home-featured" aria-labelledby="dissertation-section-title">
+        <div class="home-section-heading">
+          <h3 id="dissertation-section-title">PhD Dissertation</h3>
+        </div>
+
+        <ol class="scholarly-articles">
+          <li class="scholarly-article">
+            <h3>
+              <a href="https://knowledge.uchicago.edu/records/yx5vy-1e203">
+                Molecular Dialogues: Guiding Protein Design Through Natural Language Prompts
+              </a>
+            </h3>
+            <p class="scholarly-article-authors">
+              <strong>Nikša Praljak</strong> (Co-advised by Rama Ranganathan &amp; Andrew L. Ferguson)
+            </p>
+            <p class="scholarly-article-meta">
+              <span class="venue-badge">University of Chicago</span>
+              <span>March 2026 &middot; Graduate Program in Biophysical Sciences</span>
+            </p>
+            <div class="pub-links">
+              <a href="https://knowledge.uchicago.edu/records/yx5vy-1e203">Record &nearr;</a>
+              <a href="https://knowledge.uchicago.edu/records/yx5vy-1e203/files/V20260119_Praljak_PhD_Thesis.pdf?download=1">PDF &nearr;</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="papers" class="home-featured" aria-labelledby="papers-section-title">
+        <div class="home-section-heading">
+          <h3 id="papers-section-title">Selected papers</h3>
+        </div>
+
+      <ol class="scholarly-articles">
+        <li class="scholarly-article">
+          <h3>
+            Antibody design with steerable discrete diffusion
+          </h3>
+          <p class="scholarly-article-authors">
+            H. Yeh, <strong>Nikša Praljak</strong>, Z. Chen, T. M. Walsh, J. L. Mendoza, J. Huang, Andrew L. Ferguson
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">ICLR 2026 LMRL</span>
+            <span>2026 &middot; Learning Meaningful Representations of Life (LMRL) Workshop at ICLR 2026</span>
+          </p>
+        </li>
+
+        <li class="scholarly-article">
+          <h3>
+            Aligning Protein Language Models to Stability Preferences Using 1M+ Experimental Mutant Effects
+          </h3>
+          <p class="scholarly-article-authors">
+            <strong>Nikša Praljak</strong>, S. W. Hwang, C. Y. Lin, A. P. C. Liu, Andrew L. Ferguson
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">NeurIPS 2025 Workshop</span>
+            <span>2025 &middot; 2nd Workshop on Multi-modal Foundation Models and Large Language Models for Life Sciences</span>
+          </p>
+        </li>
+
+        <li class="scholarly-article">
+          <h3>
+            <a href="https://www.biorxiv.org/content/10.1101/2024.11.11.622734v1">
+              Natural language prompts guide the design of novel functional protein sequences (BioM3)
+            </a>
+          </h3>
+          <p class="scholarly-article-authors">
+            <strong>Nikša Praljak</strong>, H. Yeh, M. Moore, M. Socolich, Rama Ranganathan, Andrew L. Ferguson
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">bioRxiv</span>
+            <span>2024 &middot; 2024.11.11.622734</span>
+          </p>
+          <div class="pub-links">
+            <a href="https://www.biorxiv.org/content/10.1101/2024.11.11.622734v1">Preprint &nearr;</a>
+          </div>
+        </li>
+
+        <li class="scholarly-article">
+          <h3>
+            <a href="https://www.cell.com/cell-systems/fulltext/S2405-4712(24)00204-7">
+              Deep-learning-based design of synthetic orthologs of SH3 signaling domains
+            </a>
+          </h3>
+          <p class="scholarly-article-authors">
+            Xinran Lian, <strong>Nikša Praljak</strong>, Subu K. Subramanian, Sarah Wasinger, Rama Ranganathan, Andrew L. Ferguson
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">Cell Systems</span>
+            <span>2024 &middot; Elsevier</span>
+          </p>
+          <div class="pub-links">
+            <a href="https://www.cell.com/cell-systems/fulltext/S2405-4712(24)00204-7">Paper &nearr;</a>
+            <a href="https://github.com/PraljakReps/InfoVAE-SH3_orthology">Code &nearr;</a>
+          </div>
+        </li>
+
+        <li class="scholarly-article">
+          <h3>
+            <a href="https://pubs.acs.org/doi/10.1021/acssynbio.3c00261">
+              ProtWave-VAE: Integrating autoregressive sampling with latent-based inference for data-driven protein design
+            </a>
+          </h3>
+          <p class="scholarly-article-authors">
+            <strong>Nikša Praljak</strong>, Xinran Lian, Rama Ranganathan, Andrew L. Ferguson
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">ACS Synth. Biol.</span>
+            <span>2023 &middot; Vol. 12(12), pp. 3544-3561</span>
+          </p>
+          <div class="pub-links">
+            <a href="https://pubs.acs.org/doi/10.1021/acssynbio.3c00261">Paper &nearr;</a>
+            <a href="https://github.com/PraljakReps/ProtWaveVAE">Code &nearr;</a>
+          </div>
+        </li>
+
+        <li class="scholarly-article">
+          <h3>
+            Auto-regressive WaveNet Variational Autoencoders for Alignment-free Generative Protein Design and Fitness Prediction
+          </h3>
+          <p class="scholarly-article-authors">
+            <strong>Nikša Praljak</strong>, Andrew L. Ferguson
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">ICLR MLDD</span>
+            <span>2022 &middot; ICLR 2022 Machine Learning for Drug Discovery Workshop</span>
+          </p>
+        </li>
+
+        <li class="scholarly-article">
+          <h3>
+            <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008946">
+              Integrating deep learning with microfluidics for biophysical classification of sickle red blood cells adhered to laminin
+            </a>
+          </h3>
+          <p class="scholarly-article-authors">
+            <strong>Nikša Praljak</strong>, Shamreen Iram, Utku Goreke, Gundeep Singh, Ailis Hill, Umut A. Gurkan, Michael Hinczewski
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">PLOS Comput. Biol.</span>
+            <span>2021 &middot; Vol. 17(11), e1008946</span>
+          </p>
+          <div class="pub-links">
+            <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008946">Paper &nearr;</a>
+          </div>
+        </li>
+
+        <li class="scholarly-article">
+          <h3>
+            A Deep Learning Framework for Sickle Cell Disease Microfluidic Biomarker Assays
+          </h3>
+          <p class="scholarly-article-authors">
+            <strong>Nikša Praljak</strong>, Brandon Shipley, Ayesha Gonzales, Utku Goreke, Shamreen Iram, Gundeep Singh, Ailis Hill, Umut A. Gurkan, Michael Hinczewski
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">Blood</span>
+            <span>2020 &middot; Vol. 136, pp. 15-16</span>
+          </p>
+        </li>
+
+        <li class="scholarly-article">
+          <h3>
+            Pulsatile flow through idealized renal tubules: Fluid-structure interaction and dynamic pathologies
+          </h3>
+          <p class="scholarly-article-authors">
+            <strong>Nikša Praljak</strong>, Shawn D. Ryan, Andrew Resnick
+          </p>
+          <p class="scholarly-article-meta">
+            <span class="venue-badge">MBE</span>
+            <span>2019 &middot; Mathematical Biosciences and Engineering, Vol. 17(2), p. 1787</span>
+          </p>
+        </li>
+      </ol>
+      </section>
+
+      <section id="patents" class="home-featured" aria-labelledby="patents-section-title">
+        <div class="home-section-heading">
+          <h3 id="patents-section-title">Patents</h3>
+        </div>
+
+        <ol class="scholarly-articles">
+          <li class="scholarly-article">
+            <h3>
+              Classification of blood cells
+            </h3>
+            <p class="scholarly-article-authors">
+              <strong>Nikša Praljak</strong>, Shamreen Iram, Utku Goreke, Michael Hinczewski, Ailis Hill, Umut A. Gurkan, et al.
+            </p>
+            <p class="scholarly-article-meta">
+              <span class="venue-badge">US Patent 12,711,787</span>
+              <span>2026 &middot; Granted</span>
+            </p>
+          </li>
+
+          <li class="scholarly-article">
+            <h3>
+              Techniques for Artificial Intelligence (AI) Based Protein Engineering Using Natural Language Prompting (BioM3)
+            </h3>
+            <p class="scholarly-article-authors">
+              Andrew L. Ferguson, <strong>Nikša Praljak</strong>, Rama Ranganathan
+            </p>
+            <p class="scholarly-article-meta">
+              <span class="venue-badge">WO2026015314</span>
+              <span>Published Jan 2026 &middot; PCT/US2025/035833 &middot; U.S. Provisional 63/669,836 (filed Jul 2024)</span>
+            </p>
+          </li>
+
+          <li class="scholarly-article">
+            <h3>
+              System, method, and computer readable storage medium for auto-regressive WaveNet variational autoencoders for alignment-free generative protein design and fitness prediction
+            </h3>
+            <p class="scholarly-article-authors">
+              Andrew L. Ferguson, <strong>Nikša Praljak</strong>
+            </p>
+            <p class="scholarly-article-meta">
+              <span class="venue-badge">US Patent App. 18/176,375</span>
+              <span>2023</span>
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="code" class="home-featured" aria-labelledby="code-section-title">
+        <div class="home-section-heading">
+          <h3 id="code-section-title">Open-source code</h3>
+          <a class="home-section-more" href="https://github.com/PraljakReps">All repositories &nearr;</a>
+        </div>
+
+        <div class="code-grid">
+          <a class="code-card" href="https://github.com/PraljakReps/ProtWaveVAE">
+            <div>
+              <span class="code-card__kicker">Generative Modeling</span>
+              <h3>ProtWaveVAE</h3>
+              <p>Autoregressive WaveNet variational autoencoder for alignment-free protein sequence generation and latent inference.</p>
+            </div>
+            <div class="code-card__footer">
+              <span>Python &middot; ACS Synth. Biol. 2023</span>
+              <span class="code-card__arrow" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+
+          <a class="code-card" href="https://github.com/PraljakReps/InfoVAE-SH3_orthology">
+            <div>
+              <span class="code-card__kicker">Synthetic Orthologs</span>
+              <h3>InfoVAE-SH3_orthology</h3>
+              <p>InfoVAE analysis and generative modeling notebooks accompanying our Cell Systems study on synthetic SH3 signaling domains.</p>
+            </div>
+            <div class="code-card__footer">
+              <span>Jupyter Notebook &middot; Cell Systems 2024</span>
+              <span class="code-card__arrow" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+
+          <a class="code-card" href="https://github.com/PraljakReps/gene_assembly_toolbox">
+            <div>
+              <span class="code-card__kicker">Synthetic Biology</span>
+              <h3>gene_assembly_toolbox</h3>
+              <p>Python utilities for assembling and preparing designed protein sequences into synthesis-ready genes.</p>
+            </div>
+            <div class="code-card__footer">
+              <span>Python</span>
+              <span class="code-card__arrow" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+
+          <a class="code-card" href="https://github.com/PraljakReps/Minimalist_Codon_Translation">
+            <div>
+              <span class="code-card__kicker">Sequence Utilities</span>
+              <h3>Minimalist_Codon_Translation</h3>
+              <p>Minimalist code for reverse amino-acid translation and species-specific codon optimization (hat tip to Bryan Andrews).</p>
+            </div>
+            <div class="code-card__footer">
+              <span>Python</span>
+              <span class="code-card__arrow" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p><a href="/">&larr; Back to Home</a></p>
+        <p><a href="https://scholar.google.com/citations?user=k9Bb0MYAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://github.com/PraljakReps">GitHub</a></p>
+      </footer>
+    </section>
+  </article>
+</body>
+</html>
